@@ -1,0 +1,59 @@
+# Dart/Flutter static analysis and lint configuration.
+# Docs: https://dart.dev/guides/language/analysis-options
+
+include: package:flutter_lints/flutter.yaml
+
+# ─── Formatter ────────────────────────────────────────────────────────────────
+# Requires Dart >= 3.7. Run: dart format .
+formatter:
+  page_width: 80
+
+# ─── Analyzer ─────────────────────────────────────────────────────────────────
+analyzer:
+  language:
+    # Treat casts to type parameters and dynamic as errors.
+    strict-casts: true
+    # Report missing type information in generic invocations.
+    strict-inference: true
+    # Disallow raw generic types (List without <type>).
+    strict-raw-types: true
+
+  errors:
+    missing_required_param: error
+    missing_return: error
+
+# ─── Lint Rules ───────────────────────────────────────────────────────────────
+# Full list: https://dart.dev/lints
+linter:
+  rules:
+    # — Imports & structure —
+    directives_ordering: true
+    prefer_single_quotes: true
+    always_use_package_imports: true
+
+    # — Return types & declarations —
+    always_declare_return_types: true
+    prefer_final_fields: true
+    prefer_final_in_for_each: true
+    prefer_final_locals: true
+
+    # — Const & constructors —
+    prefer_const_constructors: true
+    prefer_const_constructors_in_immutables: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+
+    # — Error prevention —
+    avoid_dynamic_calls: true
+    avoid_type_to_string: true
+    cancel_subscriptions: true
+    close_sinks: true
+    avoid_slow_async_io: true
+
+    # — Code quality —
+    avoid_classes_with_only_static_members: true
+    avoid_redundant_argument_values: true
+    use_string_buffers: true
+    noop_primitive_operations: true
+    no_adjacent_strings_in_list: true
+    use_enums: true
